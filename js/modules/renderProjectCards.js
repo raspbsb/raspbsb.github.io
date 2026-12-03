@@ -1,52 +1,83 @@
+import { projectGroups } from "../data/projects.js";
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function projectLink(url, label, external = false) {
+  const link = element("a", "btn-badge btn-badge--outline", label);
+  link.href = url;
+  if (external) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  return link;
+}
+
 export function renderProjectCards(projects, target) {
   const frag = document.createDocumentFragment();
-
   projects.forEach(project => {
-    const card = document.createElement("li");
-    card.className = `project-card${project.isWip ? " project-card--wip" : ""}`;
-    const categories = Array.isArray(project.categories) ? project.categories : [];
-    const categoryTags = categories
-      .map(
-        category =>
-          `<span class="project-card__category btn-badge btn-badge--outline">${category}</span>`,
-      )
-      .join("");
-    const categoryList = categoryTags
-      ? `<div class="project-card__categories project-card__links" aria-label="Project categories">${categoryTags}</div>`
-      : "";
-
-    card.innerHTML = `
-      <div class="project-card__header">
-        <span class="project-card__icon-badge" aria-hidden="true">&lt;/&gt;</span>
-      </div>
-
-      <div class="project-card__thumbnail">
-        <img src="${project.image}" alt="${project.alt}" />
-      </div>
-
-      <a href="${project.detailPagePath ? project.detailPagePath : ""}" class="project-card__body">
-        ${categoryList}
-        <h2 class="project-card__title">${project.title}</h2>
-        <p class="project-card__desc">${project.desc}</p>
-      </a>
-
-      <div class="project-card__footer">
-        <div class="project-card__links">
-          <a href="${project.relativeUrl}" class="btn-badge btn-badge--outline ${project.isWip ? "btn-badge--disabled" : ""}">
-            <span class="material-icons">folder_open</span>Relative
-          </a>
-          <a href="${project.liveUrl}" class="btn-badge btn-badge--default ${project.isWip ? "btn-badge--disabled" : ""}" target="_blank" rel="noopener">
-            <span class="material-icons">open_in_new</span>Live
-          </a>
-          <a href="${project.githubUrl}" class="btn-badge btn-badge--default ${project.isWip ? "btn-badge--disabled" : ""}" target="_blank" rel="noopener">
-            Github
-          </a>
-        </div>
-      </div>
-    `;
-
+    const card = element("li", `project-card${project.isWip ? " project-card--wip" : ""}`);
+    const header = element("div", "project-card__header");
+    const detailState = !project.detailPagePath ? "none" : ["outline", "draft"].includes(project.detailStatus) ? project.detailStatus : "ready";
+    const detailLabels = { none: "상세 없음", outline: "상세 구성 중", draft: "상세 초안", ready: "상세 작성됨" };
+    header.append(element("span", `project-card__detail-status project-card__detail-status--${detailState}`, detailLabels[detailState]));
+    header.append(element("span", "project-card__icon-badge",
+      projectGroups.find(group => group.id === project.group)?.label || "프로젝트"));
+    card.append(header);
+    const thumbnail = element("div", "project-card__thumbnail");
+    if (project.image && !project.image.endsWith("default.png")) {
+      const img = document.createElement("img");
+      img.src = project.image;
+      img.alt = project.alt || project.title;
+      img.loading = "lazy";
+      thumbnail.append(img);
+    } else {
+      thumbnail.classList.add("project-card__thumbnail--text");
+      thumbnail.setAttribute("aria-hidden", "true");
+      thumbnail.append(element("span", "", project.title));
+    }
+    card.append(thumbnail);
+    const body = element("div", "project-card__body");
+    const tags = element("div", "project-card__categories project-card__links");
+    (project.categories || []).forEach(category => {
+      tags.append(element("span", "project-card__category btn-badge btn-badge--outline", category));
+    });
+    body.append(tags);
+    const title = element("h3", "project-card__title");
+    if (project.detailPagePath) {
+      const link = element("a", "", project.title);
+      link.href = project.detailPagePath;
+      title.append(link);
+    } else {
+      title.textContent = project.title;
+    }
+    body.append(title, element("p", "project-card__desc", project.desc));
+    if (project.techStack?.length) {
+      body.append(element("p", "project-card__stack", project.techStack.join(" · ")));
+    }
+    card.append(body);
+    const footer = element("div", "project-card__footer");
+    const links = element("div", "project-card__links");
+    if (project.detailPagePath) links.append(projectLink(project.detailPagePath, "상세 보기"));
+    if (!project.isWip && project.liveUrl && project.liveUrl !== "#") {
+      links.append(projectLink(project.liveUrl, "사이트 보기", true));
+    }
+    if (!project.repositoryPrivate && project.githubUrl && project.githubUrl !== "#") {
+      links.append(projectLink(project.githubUrl, "GitHub", true));
+    }
+    if (project.repositoryPrivate) {
+      links.append(element("span", "project-card__notice", "비공개 저장소"));
+    }
+    if (!links.childElementCount) {
+      links.append(element("span", "project-card__notice", "프로젝트 소개"));
+    }
+    footer.append(links);
+    card.append(footer);
     frag.append(card);
   });
-
-  target.append(frag);
+  target.replaceChildren(frag);
 }

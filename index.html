@@ -7,6 +7,7 @@
     <title>Raspbsb Portfolio</title>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/project-browser.css" />
     <link rel="icon" href="images/favicon_raspbsb_portfolio.svg" />
   </head>
   <body>
@@ -31,9 +32,28 @@
       </div>
     </header>
 
-    <section class="project-section">
-      <ul class="project-list" id="projectList"></ul>
-    </section>
+    <main id="projectIndex">
+      <section class="project-section" aria-labelledby="recent-title">
+        <div class="project-section__heading">
+          <h2 id="recent-title">최근 프로젝트</h2>
+          <p>최근 작업 중이거나 업데이트한 프로젝트입니다.</p>
+        </div>
+        <ul class="project-list" id="recentProjectList"></ul>
+      </section>
+
+      <section class="project-section" aria-labelledby="projects-title">
+        <div class="project-section__heading">
+          <h2 id="projects-title">프로젝트 모아보기</h2>
+          <p>교육 과정에서 만든 웹 프로젝트와 게임 관련 도구를 살펴보세요.</p>
+        </div>
+        <div class="project-filters" id="projectFilters" role="group" aria-label="프로젝트 카테고리"></div>
+        <p class="project-count" id="projectCount" role="status"></p>
+        <ul class="project-list" id="projectList"></ul>
+        <p id="projectEmpty" hidden>이 카테고리에 등록된 프로젝트가 없습니다.</p>
+      </section>
+      <noscript><p class="project-section">프로젝트 목록을 보려면 JavaScript를 활성화해 주세요.</p></noscript>
+    </main>
+    <main id="projectDetail" class="portfolio-detail" hidden></main>
 
     <script type="module" src="./js/main.js"></script>
 

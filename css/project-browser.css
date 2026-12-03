@@ -1,0 +1,436 @@
+.project-section__heading {
+  margin-bottom: 20px;
+}
+.project-section__heading h2 {
+  font: var(--heading-m);
+}
+.project-section__heading p {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-filter {
+  padding: 9px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+.project-filter[aria-pressed=true] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-light);
+  font-weight: 700;
+}
+
+.project-count {
+  margin: 16px 0;
+  color: var(--color-text-secondary);
+}
+
+.project-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+}
+
+.project-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.project-card__header {
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 0;
+}
+
+.project-card__detail-status {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+.project-card__detail-status--ready {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+.project-card__detail-status--outline, .project-card__detail-status--draft {
+  color: var(--color-accent-hover);
+}
+
+.project-card__desc {
+  font-size: 1rem;
+}
+
+.project-card__stack {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.project-card__notice {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.footer {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.project-card__thumbnail--text {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  font: var(--heading-s);
+  color: var(--color-accent);
+  text-align: center;
+}
+
+main a:focus-visible, .project-filter:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .project-section {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .project-section__heading h2 {
+    font: var(--heading-s);
+  }
+}
+.portfolio-detail {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+  overflow-wrap: anywhere;
+}
+.portfolio-detail__link {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.portfolio-detail__link:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-hover);
+}
+.portfolio-detail__back {
+  margin-bottom: 32px;
+}
+.portfolio-detail__hero {
+  max-width: 800px;
+  margin-bottom: 32px;
+}
+.portfolio-detail__eyebrow {
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.portfolio-detail__title {
+  font: var(--heading-l-tight);
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+.portfolio-detail h1[tabindex="-1"]:focus, .portfolio-detail h2[tabindex="-1"]:focus {
+  outline: none;
+}
+.portfolio-detail__intro {
+  font: var(--body-l);
+  color: var(--color-text-secondary);
+}
+.portfolio-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.portfolio-detail__meta {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 24px;
+  padding: 24px;
+  margin-bottom: 32px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.portfolio-detail__meta dt {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 8px;
+}
+.portfolio-detail__meta dd {
+  margin: 0;
+  font-size: 1rem;
+}
+.portfolio-detail__preview {
+  margin: 0 0 56px;
+}
+.portfolio-detail__preview a {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+.portfolio-detail__preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.portfolio-detail__preview figcaption {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  margin-top: 12px;
+}
+.portfolio-detail__layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: start;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.portfolio-detail__nav {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.portfolio-detail__nav a {
+  border: none;
+  background: transparent;
+  padding: 8px 0;
+  font-size: 1rem;
+}
+.portfolio-detail__nav-title {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 8px;
+}
+.portfolio-detail__section {
+  scroll-margin-top: 32px;
+  margin-bottom: 40px;
+}
+.portfolio-detail__section h2 {
+  font: var(--heading-m);
+  margin-bottom: 16px;
+}
+.portfolio-detail__section-description {
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+.portfolio-detail__section--roles {
+  padding: 40px;
+  margin: 0 0 48px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-surface);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+}
+.portfolio-detail__role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.portfolio-detail__role-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-bg);
+}
+.portfolio-detail__role-card h3 {
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+.portfolio-detail__role-card .portfolio-detail__bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.portfolio-detail__role-card li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+.portfolio-detail__role-card li::before {
+  content: "";
+  position: absolute;
+  top: 0.75em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent-hover);
+}
+.portfolio-detail__role-card li + li {
+  margin-top: 10px;
+}
+.portfolio-detail__definitions {
+  margin: 0;
+}
+.portfolio-detail__definitions > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.portfolio-detail__definitions > div:last-child {
+  border-bottom: none;
+}
+.portfolio-detail__definitions dt {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.portfolio-detail__definitions dd {
+  margin: 0;
+  font: var(--body-m-plus-400);
+  color: var(--color-text-secondary);
+}
+.portfolio-detail__content-image {
+  display: block;
+  padding: 0;
+  margin-top: 20px;
+  overflow: hidden;
+}
+.portfolio-detail__content-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.portfolio-detail__placeholder {
+  min-height: 140px;
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.portfolio-detail__placeholder p {
+  color: var(--color-text-secondary);
+  margin-top: 12px;
+  font-size: 1rem;
+}
+.portfolio-detail__status {
+  color: var(--color-accent);
+  font-size: 0.875rem;
+}
+.portfolio-detail__draft {
+  margin-top: 16px;
+  color: var(--color-accent-hover);
+  font-size: 0.875rem;
+}
+.portfolio-detail__article {
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.portfolio-detail__article h3 {
+  font: var(--heading-x-s);
+  margin-bottom: 12px;
+}
+.portfolio-detail__article p, .portfolio-detail__article li {
+  font: var(--body-m-plus-400);
+  color: var(--color-text-secondary);
+}
+.portfolio-detail__article p + p {
+  margin-top: 12px;
+}
+.portfolio-detail__bullets {
+  list-style: disc;
+  padding-left: 20px;
+}
+.portfolio-detail__bullets li + li {
+  margin-top: 8px;
+}
+.portfolio-detail__references {
+  padding-top: 24px;
+  margin-bottom: 40px;
+  border-top: 1px solid var(--color-border);
+}
+.portfolio-detail__references h2 {
+  font: var(--heading-s);
+}
+
+@media (max-width: 767px) {
+  .portfolio-detail {
+    padding: 0 16px 40px;
+  }
+  .portfolio-detail__title {
+    font: var(--heading-m);
+    line-height: 1.4;
+  }
+  .portfolio-detail__intro {
+    font: var(--body-m-plus-400);
+  }
+  .portfolio-detail__meta {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+  .portfolio-detail__preview {
+    margin-bottom: 32px;
+  }
+  .portfolio-detail__layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .portfolio-detail__nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .portfolio-detail__nav-title {
+    width: 100%;
+    margin: 0;
+  }
+  .portfolio-detail__section h2 {
+    font: var(--heading-s);
+  }
+  .portfolio-detail__placeholder {
+    padding: 20px;
+  }
+  .portfolio-detail__section--roles {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+  .portfolio-detail__role-grid {
+    grid-template-columns: 1fr;
+  }
+  .portfolio-detail__role-card {
+    padding: 20px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .portfolio-detail__section--roles {
+    padding: 24px;
+  }
+  .portfolio-detail__role-grid {
+    gap: 12px;
+  }
+  .portfolio-detail__role-card {
+    padding: 16px;
+  }
+}
+
+/*# sourceMappingURL=project-browser.css.map */

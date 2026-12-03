@@ -73,7 +73,7 @@ abbr[title] {
   border-bottom: none; /* 1 */
   text-decoration: underline; /* 2 */
   -webkit-text-decoration: underline dotted;
-          text-decoration: underline dotted; /* 2 */
+  text-decoration: underline dotted; /* 2 */
 }
 
 /**
@@ -172,9 +172,9 @@ select {
  * Correct the inability to style clickable types in iOS and Safari.
  */
 button,
-[type=button],
-[type=reset],
-[type=submit] {
+[type="button"],
+[type="reset"],
+[type="submit"] {
   -webkit-appearance: button;
 }
 
@@ -182,9 +182,9 @@ button,
  * Remove the inner border and padding in Firefox.
  */
 button::-moz-focus-inner,
-[type=button]::-moz-focus-inner,
-[type=reset]::-moz-focus-inner,
-[type=submit]::-moz-focus-inner {
+[type="button"]::-moz-focus-inner,
+[type="reset"]::-moz-focus-inner,
+[type="submit"]::-moz-focus-inner {
   border-style: none;
   padding: 0;
 }
@@ -193,9 +193,9 @@ button::-moz-focus-inner,
  * Restore the focus styles unset by the previous rule.
  */
 button:-moz-focusring,
-[type=button]:-moz-focusring,
-[type=reset]:-moz-focusring,
-[type=submit]:-moz-focusring {
+[type="button"]:-moz-focusring,
+[type="reset"]:-moz-focusring,
+[type="submit"]:-moz-focusring {
   outline: 1px dotted ButtonText;
 }
 
@@ -239,8 +239,8 @@ textarea {
  * 1. Add the correct box sizing in IE 10.
  * 2. Remove the padding in IE 10.
  */
-[type=checkbox],
-[type=radio] {
+[type="checkbox"],
+[type="radio"] {
   box-sizing: border-box; /* 1 */
   padding: 0; /* 2 */
 }
@@ -248,8 +248,8 @@ textarea {
 /**
  * Correct the cursor style of increment and decrement buttons in Chrome.
  */
-[type=number]::-webkit-inner-spin-button,
-[type=number]::-webkit-outer-spin-button {
+[type="number"]::-webkit-inner-spin-button,
+[type="number"]::-webkit-outer-spin-button {
   height: auto;
 }
 
@@ -257,7 +257,7 @@ textarea {
  * 1. Correct the odd appearance in Chrome and Safari.
  * 2. Correct the outline style in Safari.
  */
-[type=search] {
+[type="search"] {
   -webkit-appearance: textfield; /* 1 */
   outline-offset: -2px; /* 2 */
 }
@@ -265,7 +265,7 @@ textarea {
 /**
  * Remove the inner padding in Chrome and Safari on macOS.
  */
-[type=search]::-webkit-search-decoration {
+[type="search"]::-webkit-search-decoration {
   -webkit-appearance: none;
 }
 
@@ -508,7 +508,7 @@ input {
   --label-m-500: 500 var(--font-size-md)/auto var(--font-pretendard);
 }
 
-[data-theme=dark] {
+[data-theme="dark"] {
   --color-bg: #0f1117;
   --color-surface: #1a1d27;
   --color-border: #2d3148;
@@ -575,7 +575,10 @@ input {
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-xs);
   border: 1px solid transparent;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -616,7 +619,9 @@ input {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  transition: border-color 150ms ease, transform 150ms ease;
+  transition:
+    border-color 150ms ease,
+    transform 150ms ease;
 }
 .project-card:hover {
   border-color: var(--color-accent);
@@ -637,8 +642,8 @@ input {
   border-radius: var(--radius-xs);
   letter-spacing: 0.02em;
   -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
+  -moz-user-select: none;
+  user-select: none;
 }
 .project-card__thumbnail {
   width: 100%;
@@ -651,9 +656,9 @@ input {
   width: 100%;
   height: 100%;
   -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   -o-object-position: top;
-     object-position: top;
+  object-position: top;
   transition: transform 300ms ease;
 }
 .project-card:hover .project-card__thumbnail img {
@@ -738,7 +743,10 @@ input {
   background-color: var(--color-surface);
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
 }
 .theme-toggle:hover {
   border-color: var(--color-accent);
@@ -769,7 +777,10 @@ input {
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
   color: var(--color-text-secondary);
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
 }
 .github-link:hover,
 .site-header__actions .theme-toggle:hover {
@@ -1193,7 +1204,11 @@ body {
   font-size: 14px;
   line-height: 1.6;
 }
-.project-detail .project-detail__section .project-detail-card .project-detail-card__list li::before {
+.project-detail
+  .project-detail__section
+  .project-detail-card
+  .project-detail-card__list
+  li::before {
   content: "";
   position: absolute;
   top: 0.75em;
@@ -1233,6 +1248,15 @@ body {
   background-color: #e2e8f0;
   color: #1e293b;
   font-size: 0.92em;
+}
+.project-detail .project-detail__section .project-feature > a {
+  display: block;
+  margin-top: 16px;
+}
+.project-detail .project-detail__section .project-feature > a img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .project-detail .project-detail__section .project-file-group {
   margin-top: 28px;
@@ -1312,23 +1336,33 @@ body {
   background-color: #1d4ed8;
   border-color: #1d4ed8;
 }
-.project-detail .project-detail__section.project-detail__links .project-detail__button:focus-visible {
+.project-detail
+  .project-detail__section.project-detail__links
+  .project-detail__button:focus-visible {
   outline: 2px solid #60a5fa;
   outline-offset: 4px;
 }
-.project-detail .project-detail__section.project-detail__links .project-detail__button.project-detail__button--secondary {
+.project-detail
+  .project-detail__section.project-detail__links
+  .project-detail__button.project-detail__button--secondary {
   background-color: #ffffff;
   color: #2563eb;
 }
-.project-detail .project-detail__section.project-detail__links .project-detail__button.project-detail__button--secondary:hover {
+.project-detail
+  .project-detail__section.project-detail__links
+  .project-detail__button.project-detail__button--secondary:hover {
   background-color: #eff6ff;
 }
-.project-detail .project-detail__section.project-detail__links .project-detail__button.project-detail__button--ghost {
+.project-detail
+  .project-detail__section.project-detail__links
+  .project-detail__button.project-detail__button--ghost {
   border-color: #cbd5e1;
   background-color: #ffffff;
   color: #334155;
 }
-.project-detail .project-detail__section.project-detail__links .project-detail__button.project-detail__button--ghost:hover {
+.project-detail
+  .project-detail__section.project-detail__links
+  .project-detail__button.project-detail__button--ghost:hover {
   border-color: #94a3b8;
   background-color: #f8fafc;
 }
@@ -1402,4 +1436,4 @@ body {
   .project-detail .project-detail__section.project-detail__links .project-detail__button {
     width: 100%;
   }
-}/*# sourceMappingURL=style.css.map */
+} /*# sourceMappingURL=style.css.map */
