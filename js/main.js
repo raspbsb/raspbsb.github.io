@@ -47,7 +47,41 @@ themeToggleBtn.addEventListener("click", toggleTheme);
 
 // ── 프로젝트 카드 렌더링 ─────────────────
 
-// 동일한 카드 컴포넌트를 지정 순서의 두 목록에 사용한다.
-renderProjectCards(projects.filter(project => project.group === "team"), document.querySelector("#teamProjectList"));
-renderProjectCards(projects.filter(project => project.group === "personal"), document.querySelector("#personalProjectList"));
+const projectList = document.querySelector("#projectList");
+
+const recentList = document.querySelector("#recentProjectList");
+const filters = document.querySelector("#projectFilters");
+const count = document.querySelector("#projectCount");
+const empty = document.querySelector("#projectEmpty");
+
+const recentProjects = projects
+  .filter(project => Number.isFinite(project.recentOrder))
+  .sort((a, b) => a.recentOrder - b.recentOrder)
+  .slice(0, 3);
+renderProjectCards(recentProjects, recentList);
+
+const groups = [{ id: "all", label: "전체" }, ...projectGroups];
+groups.forEach(group => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "project-filter";
+  button.dataset.group = group.id;
+  button.setAttribute("aria-controls", "projectList");
+  const total = projects.filter(project => group.id === "all" || project.group === group.id).length;
+  button.textContent = `${group.label} (${total})`;
+  button.addEventListener("click", () => selectGroup(group.id));
+  filters.append(button);
+});
+
+function selectGroup(groupId) {
+  const selected = projects.filter(project => groupId === "all" || project.group === groupId);
+  filters.querySelectorAll("button").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.group === groupId));
+  });
+  renderProjectCards(selected, projectList);
+  count.textContent = `${groups.find(group => group.id === groupId).label} · ${selected.length}개 프로젝트`;
+  empty.hidden = selected.length > 0;
+}
+
+selectGroup("all");
 initProjectRouter(projects, projectGroups);

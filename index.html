@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="배정호 웹 프론트엔드 개발 포트폴리오. 프로젝트별 담당 작업과 실제 결과물을 소개합니다." />
-    <title>배정호 | 웹 프론트엔드 개발</title>
+    <meta name="description" content="Raspbsb Frontend Portfolio Sitemap" />
+    <title>Raspbsb Portfolio</title>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/project-browser.css" />
@@ -13,16 +13,15 @@
   <body>
     <!-- 헤더 -->
     <header class="site-header">
-      <h1>배정호 | 웹 프론트엔드 개발</h1>
+      <h1>Raspbsb Portfolio</h1>
 
       <div class="site-header__actions">
-        <a class="github-link" href="mailto:unionbjh@naver.com">이메일</a>
         <a
           class="github-link"
-          href="https://github.com/raspbsb"
+          href="https://github.com/raspbsb/raspbsb.github.io"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="배정호 GitHub 열기"
+          aria-label="GitHub 저장소 열기"
         >
           <span class="material-icons" aria-hidden="true">code</span>
           <span>GitHub</span>
@@ -34,19 +33,23 @@
     </header>
 
     <main id="projectIndex">
-      <section class="project-section" aria-labelledby="team-title">
+      <section class="project-section" aria-labelledby="recent-title">
         <div class="project-section__heading">
-          <h2 id="team-title">팀 프로젝트</h2>
-          <p>프로젝트별 담당 작업과 구현 화면, 배포 사이트와 코드를 확인할 수 있습니다.</p>
+          <h2 id="recent-title">최근 프로젝트</h2>
+          <p>최근 작업 중이거나 업데이트한 프로젝트입니다.</p>
         </div>
-        <ul class="project-list" id="teamProjectList"></ul>
+        <ul class="project-list" id="recentProjectList"></ul>
       </section>
-      <section class="project-section" aria-labelledby="personal-title">
+
+      <section class="project-section" aria-labelledby="projects-title">
         <div class="project-section__heading">
-          <h2 id="personal-title">개인 프로젝트</h2>
-          <p>게임에서 필요한 편집·계산 도구를 만들며 데이터 저장과 브라우저 앱 간 연동을 다뤘습니다.</p>
+          <h2 id="projects-title">프로젝트 모아보기</h2>
+          <p>교육 과정에서 만든 웹 프로젝트와 게임 관련 도구를 살펴보세요.</p>
         </div>
-        <ul class="project-list" id="personalProjectList"></ul>
+        <div class="project-filters" id="projectFilters" role="group" aria-label="프로젝트 카테고리"></div>
+        <p class="project-count" id="projectCount" role="status"></p>
+        <ul class="project-list" id="projectList"></ul>
+        <p id="projectEmpty" hidden>이 카테고리에 등록된 프로젝트가 없습니다.</p>
       </section>
       <noscript><p class="project-section">프로젝트 목록을 보려면 JavaScript를 활성화해 주세요.</p></noscript>
     </main>
@@ -61,7 +64,7 @@
           <h2 id="footer-profile-title" class="footer__title">Contact</h2>
 
           <p class="footer__name">배정호</p>
-          <p class="footer__role">웹 프론트엔드 개발</p>
+          <p class="footer__role">Frontend Developer / Web Publisher</p>
         </section>
 
         <address class="footer__section footer__contact">

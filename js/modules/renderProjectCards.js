@@ -42,6 +42,11 @@ export function renderProjectCards(projects, target) {
     }
     card.append(thumbnail);
     const body = element("div", "project-card__body");
+    const tags = element("div", "project-card__categories project-card__links");
+    (project.categories || []).forEach(category => {
+      tags.append(element("span", "project-card__category btn-badge btn-badge--outline", category));
+    });
+    body.append(tags);
     const title = element("h3", "project-card__title");
     if (project.detailPagePath) {
       const link = element("a", "", project.title);
@@ -50,7 +55,7 @@ export function renderProjectCards(projects, target) {
     } else {
       title.textContent = project.title;
     }
-    body.append(title, element("p", "project-card__role", project.role), element("p", "project-card__desc", project.desc));
+    body.append(title, element("p", "project-card__desc", project.desc));
     if (project.techStack?.length) {
       body.append(element("p", "project-card__stack", project.techStack.join(" · ")));
     }
@@ -58,7 +63,6 @@ export function renderProjectCards(projects, target) {
     const footer = element("div", "project-card__footer");
     const links = element("div", "project-card__links");
     if (project.detailPagePath) links.append(projectLink(project.detailPagePath, "상세 보기"));
-    (project.resultLinks || []).forEach(item => links.append(projectLink(item.url, item.label, true)));
     if (!project.isWip && project.liveUrl && project.liveUrl !== "#") {
       links.append(projectLink(project.liveUrl, "사이트 보기", true));
     }
