@@ -432,5 +432,74 @@ main a:focus-visible, .project-filter:focus-visible {
     padding: 16px;
   }
 }
+.site-header {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-header h1 {
+  font-size: clamp(1.125rem, 2.5vw, 1.75rem);
+}
+
+.site-header__actions {
+  flex-wrap: wrap;
+}
+
+.project-card__role {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.project-card__desc {
+  line-height: 1.65;
+}
+
+.project-card__icon-badge {
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+.project-card__thumbnail {
+  height: 210px;
+}
+
+.project-card__thumbnail img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.portfolio-detail__preview img {
+  max-height: 640px;
+  object-fit: contain;
+  object-position: top;
+}
+
+.portfolio-detail__role-grid {
+  grid-template-columns: 1fr;
+}
+
+.portfolio-detail__section--roles {
+  padding: 24px;
+}
+
+.portfolio-detail__role-card li {
+  font-size: 1rem;
+}
+
+.portfolio-detail__article p, .portfolio-detail__article li {
+  font-size: 1rem;
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    padding: 20px 16px;
+  }
+  .portfolio-detail__section--roles {
+    padding: 20px;
+  }
+}
 
 /*# sourceMappingURL=project-browser.css.map */

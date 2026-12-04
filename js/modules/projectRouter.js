@@ -44,6 +44,7 @@ function renderDetail(project, groups) {
     hero.append(node("p", "portfolio-detail__draft", "상세 초안 · GitHub 코드와 작업 기록을 바탕으로 정리했습니다."));
   }
   const actions = node("div", "portfolio-detail__actions");
+  (project.resultLinks || []).forEach(item => actions.append(link(item.url, item.label, true)));
   if (project.liveUrl) actions.append(link(project.liveUrl, "사이트 보기", true));
   if (project.githubUrl && !project.repositoryPrivate) actions.append(link(project.githubUrl, "GitHub", true));
   hero.append(actions);
@@ -51,11 +52,9 @@ function renderDetail(project, groups) {
 
   const meta = node("dl", "portfolio-detail__meta");
   const fields = [
-    ["프로젝트 유형", project.categories?.includes("team")
-      ? [project.teamSize ? `${project.teamSize}인 팀 프로젝트` : "팀 프로젝트", project.role].filter(Boolean).join(" · ")
-      : "개인 웹 도구"],
+    ["배정호 역할", project.role],
     ["기술 스택", project.techStack?.join(" · ") || "추후 정리"],
-    ["기간", detailData?.periodLabel || (project.startAt && project.completedAt ? `${project.startAt} ~ ${project.completedAt}` : "추후 정리")],
+    ["기간", project.periodLabel || detailData?.periodLabel || (project.startAt && project.completedAt ? `${project.startAt} ~ ${project.completedAt}` : "전체 기간 미확정")],
   ];
   fields.forEach(([label, value]) => {
     const item = node("div", "portfolio-detail__meta-item");
@@ -71,7 +70,7 @@ function renderDetail(project, groups) {
   image.src = project.image;
   image.alt = project.alt;
   imageLink.append(image);
-  figure.append(imageLink, node("figcaption", "", "프로젝트 화면 · 이미지를 누르면 원본을 볼 수 있습니다."));
+  figure.append(imageLink, node("figcaption", "", project.previewCaption || "프로젝트 화면 · 이미지를 누르면 원본을 볼 수 있습니다."));
   fragment.append(figure);
 
   const layout = node("div", "portfolio-detail__layout");
@@ -132,9 +131,7 @@ function renderDetail(project, groups) {
       placeholder.append(node("span", "portfolio-detail__status", "내용 준비 중"), node("p", "", section.hint));
       block.append(placeholder);
     }
-    // 담당 역할은 2차의 넓은 3열 카드 구성을 모든 프로젝트에서 유지한다.
-    if (isRoles) fragment.append(block);
-    else content.append(block);
+    content.append(block);
   });
   layout.append(nav, content);
   fragment.append(layout);
@@ -168,7 +165,7 @@ export function initProjectRouter(projects, groups) {
       index.hidden = false;
       detail.hidden = true;
       currentProjectId = null;
-      document.title = "Raspbsb Portfolio";
+      document.title = "배정호 | 웹 프론트엔드 개발";
       description.content = originalDescription;
       if (wasDetail) {
         window.scrollTo(0, listScrollY);
@@ -183,7 +180,8 @@ export function initProjectRouter(projects, groups) {
     }
     index.hidden = true;
     detail.hidden = false;
-    const match = hash.match(/^#\/projects\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);
+    const canonicalHash = hash.replace(/^#\/projects\/(pss-ai-editor|pss-dps-calculator)(?=\/|$)/, "#/projects/pixel-starships");
+    const match = canonicalHash.match(/^#\/projects\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);
     const project = match && projects.find(item => item.id === match[1]
       && item.detailPagePath === `#/projects/${match[1]}`
       && (!match[2] || projectDetails[item.id]?.sections[match[2]]));
