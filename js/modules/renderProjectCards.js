@@ -28,7 +28,12 @@ export function renderProjectCards(projects, target) {
     header.append(element("span", "project-card__icon-badge",
       projectGroups.find(group => group.id === project.group)?.label || "프로젝트"));
     card.append(header);
-    const thumbnail = element("div", "project-card__thumbnail");
+    const thumbnail = element(project.detailPagePath ? "a" : "div", "project-card__thumbnail");
+    if (project.detailPagePath) {
+      thumbnail.href = project.detailPagePath;
+      thumbnail.classList.add("project-card__thumbnail--link");
+      thumbnail.setAttribute("aria-label", `${project.title} 상세 보기`);
+    }
     if (project.image && !project.image.endsWith("default.png")) {
       const img = document.createElement("img");
       img.src = project.image;
@@ -37,8 +42,13 @@ export function renderProjectCards(projects, target) {
       thumbnail.append(img);
     } else {
       thumbnail.classList.add("project-card__thumbnail--text");
-      thumbnail.setAttribute("aria-hidden", "true");
+      if (!project.detailPagePath) thumbnail.setAttribute("aria-hidden", "true");
       thumbnail.append(element("span", "", project.title));
+    }
+    if (project.detailPagePath) {
+      const hint = element("span", "project-card__thumbnail-hint", "자세히 보기");
+      hint.setAttribute("aria-hidden", "true");
+      thumbnail.append(hint);
     }
     card.append(thumbnail);
     const body = element("div", "project-card__body");

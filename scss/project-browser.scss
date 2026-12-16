@@ -23,6 +23,27 @@
 .project-count { margin: 16px 0; color: var(--color-text-secondary); }
 .project-list { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
 .project-card { min-width: 0; overflow-wrap: anywhere; }
+.project-card__thumbnail--link {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  &:focus-visible { outline-offset: -3px; }
+  &:hover .project-card__thumbnail-hint,
+  &:focus-visible .project-card__thumbnail-hint { opacity: 1; }
+}
+.project-card__thumbnail-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: rgb(15 23 42 / 90%);
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+}
 .project-card__header { justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px 0; }
 .project-card__detail-status {
   font-size: 0.875rem;
